@@ -1,0 +1,93 @@
+
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()
+local Window = Library.CreateLib("Smilley", "RJTheme3")
+local player = game.Players.LocalPlayer
+local character = player.Character
+local i = 0
+local s = Instance.new("Highlight")
+local character = player.Character
+
+local Tab = Window:NewTab("Main")
+
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+
+
+
+Section:NewSlider("Speed Hack", "Adding Speed To Your Humanoid", 200, 0, function(s) -- 200 (Макс. значение) | 0 (Мин. значение)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+
+Section:NewButton("Kill Boss","Killing for 1 Second (Have BYpass)", function()
+for i,d in pairs(game.Workspace:GetDescendants()) do
+    if d.ClassName == 'Humanoid' and d.Parent.Name ~= game.Players.LocalPlayer.Name then
+        d.Health = 0
+    end
+end
+end)
+
+Section:NewToggle("GodMode", "God Mode (Noclip)", function(state)
+    if state then
+        for _, part in pairs(character:GetChildren()) do
+		if part:IsA("Part") or part.Name == "Hitbox" then
+			part.CanTouch = false
+		end
+        end  
+
+    else
+        for _, part in pairs(character:GetChildren()) do
+    if part:IsA("Part") or part.Name == "Hitbox" then
+        part.CanTouch = true
+    end
+end    
+end
+end)
+
+Section:NewToggle("No Attacks", "God Mode (Noclip)", function(state)
+    if state then
+game.Workspace.BossesAttacks.Parent = game.ReplicatedStorage
+    else
+game.ReplicatedStorage.BossesAttacks.Parent = game.Workspace
+    end
+end)
+
+Section:NewButton("ShortCut (No CD)", "Auto collect souls", function()
+mouse = game.Players.LocalPlayer:GetMouse()
+tool = Instance.new("Tool")
+tool.RequiresHandle = false
+tool.Name = "ShortCut"
+tool.Activated:connect(function()
+local pos = mouse.Hit+Vector3.new(0,2.5,0)
+pos = CFrame.new(pos.X,pos.Y,pos.Z)
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = pos
+end)
+tool.Parent = game.Players.LocalPlayer.Backpack
+end)
+
+
+
+local Tab = Window:NewTab("Locations")
+
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+Section:NewButton("Area","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(-127.68318176269531, 29.948881149291992, 309.27899169921875))
+end)
+
+Section:NewButton("lobby","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(1451.7119140625, 32.6678352355957, -211.0976104736328))
+end)
+
+Section:NewButton("Admin Room","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(112.53040313720703, 2.999999761581421, 100.66777801513672))
+end)
+
+
+
+
+
